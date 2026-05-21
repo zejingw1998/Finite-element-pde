@@ -43,7 +43,6 @@ e_R   = p_R / (gamma - 1.0)
 #Initial condition for the reversed Sod shock tube
 def initialcondition(x):
     x = torch.as_tensor(x, device=device, dtype=dtype)
-
     left_mask = x < x_0
 
     rho = torch.where(
@@ -609,25 +608,25 @@ axes[2].grid()
 save_figure(fig, "gaussian_advection_test.png")
 plt.show()
 
-#The error analysis
-L1_rho   = torch.mean(torch.abs(rho - rho_ex)).item()
+# Error analysis for Gaussian advection test
+
+L1_rho   = (torch.sum(torch.abs(rho - rho_ex)) * dx).item()
 Linf_rho = torch.max(torch.abs(rho - rho_ex)).item()
 
-L1_u     = torch.mean(torch.abs(u - u_ex)).item()
+L1_u     = (torch.sum(torch.abs(u - u_ex)) * dx).item()
 Linf_u   = torch.max(torch.abs(u - u_ex)).item()
 
-L1_p     = torch.mean(torch.abs(p - p_ex)).item()
+L1_p     = (torch.sum(torch.abs(p - p_ex)) * dx).item()
 Linf_p   = torch.max(torch.abs(p - p_ex)).item()
 
-print(" Additional L1 error in density   =", L1_rho)
-print("Linf error in density =", Linf_rho)
+print("Gaussian L1 error in density   =", L1_rho)
+print("Gaussian Linf error in density =", Linf_rho)
 
-print("L1 error in velocity   =", L1_u)
-print("Linf error in velocity =", Linf_u)
+print("Gaussian L1 error in velocity   =", L1_u)
+print("Gaussian Linf error in velocity =", Linf_u)
 
-print("L1 error in pressure   =", L1_p)
-print("Linf error in pressure =", Linf_p)
-
+print("Gaussian L1 error in pressure   =", L1_p)
+print("Gaussian Linf error in pressure =", Linf_p)
 
 
 # Discussion:
@@ -654,4 +653,3 @@ print("Linf error in pressure =", Linf_p)
 # The fixed boundary conditions are reasonable here because the computational
 # domain is large and the final simulation time is short. The waves do not
 # reach the boundaries before the final time.
-# Reference:
